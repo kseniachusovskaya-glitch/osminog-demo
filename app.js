@@ -416,7 +416,7 @@ ${o.items.map((it, i) => `${i + 1}. ${esc(it.name)} — ${it.factText || it.qtyT
     }
     app.innerHTML = `<div class="wrap page"><h1>Админка</h1>
       <div class="adm-note"><b>Демо.</b> Здесь продавец меняет фото, цену и наличие вручную. В рабочей версии цены и остатки синхронизируются с кассой АТОЛ автоматически (через её облачный кабинет или товароучётную программу): продали на кассе последний кг, и на сайте товар сразу «нет в наличии». Вручную остаётся только фото, описание и отметка «поставка сегодня».</div>
-      ${tabs}${body}<input type="file" id="file" accept="image/*" hidden></div>`;
+      ${tabs}${body}<div style="margin-top:24px"><button class="btn ghost sm" id="reset">↺ Сбросить демо-данные</button></div><input type="file" id="file" accept="image/*" hidden></div>`;
     document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { admTab = b.dataset.tab; viewAdmin(); }));
     app.querySelectorAll(".adm-row [data-f]").forEach(inp => inp.addEventListener("change", e => {
       const p = prod(+e.target.closest(".adm-row").dataset.id), f = e.target.dataset.f;
@@ -458,14 +458,12 @@ ${o.items.map((it, i) => `${i + 1}. ${esc(it.name)} — ${it.factText || it.qtyT
   app.addEventListener("click", e => { if (location.hash.startsWith("#/cart")) cartAct(e); });
   addEventListener("hashchange", route);
 
-  // demo menu
-  const fab = $("#fab"), menu = $("#fabmenu");
-  function closeFab() { menu.hidden = true; }
-  fab.addEventListener("click", () => { menu.hidden = !menu.hidden; });
-  $("#reset").addEventListener("click", () => {
-    if (!confirm("Сбросить демо: товары, корзину и заказы?")) return;
+  function closeFab() {}
+  app.addEventListener("click", e => {
+    if (!e.target.closest("#reset")) return;
+    if (!confirm("Сбросить демо-данные: товары, корзину и заказы?")) return;
     Object.values(LS).forEach(k => localStorage.removeItem(k));
-    products = JSON.parse(JSON.stringify(PRODUCTS_DEFAULT)); cart = []; orders = []; location.hash = "#/"; route(); toast("Демо сброшено");
+    products = JSON.parse(JSON.stringify(PRODUCTS_DEFAULT)); cart = []; orders = []; location.hash = "#/"; route(); toast("Данные сброшены");
   });
   document.querySelectorAll("[data-tent]").forEach(el => el.outerHTML = TENT(el.dataset.tent));
   route();
