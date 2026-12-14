@@ -415,7 +415,7 @@ ${o.items.map((it, i) => `${i + 1}. ${esc(it.name)} — ${it.factText || it.qtyT
       body = orders.length ? `<table class="orders"><tr><th>№</th><th>Когда</th><th>Клиент</th><th>Сумма</th><th>Статус</th></tr>${orders.map(o => `<tr><td><a href="#/order/${o.id}">${o.id}</a></td><td>${esc(o.day)}<br>${o.slot}</td><td>${esc(o.name)}<br><span class="muted">${esc(o.phone)}</span></td><td>${o.final != null ? rub(o.final) : "≈ " + rub(o.est)}</td><td><span class="pill ${o.status}">${{ new: "Новый", ready: "Собран", done: "Выдан" }[o.status]}</span></td></tr>`).join("")}</table>` : `<div class="empty">Заказов пока нет</div>`;
     }
     app.innerHTML = `<div class="wrap page"><h1>Админка</h1>
-      <div class="adm-note"><b>Демо.</b> Здесь продавец меняет фото, цену и наличие вручную. В рабочей версии цены и остатки синхронизируются с кассой (Эвотор / МойСклад / 1С) автоматически: продали на кассе последний кг, и на сайте товар сразу «нет в наличии». Вручную остаётся только фото, описание и отметка «поставка сегодня».</div>
+      <div class="adm-note"><b>Демо.</b> Здесь продавец меняет фото, цену и наличие вручную. В рабочей версии цены и остатки синхронизируются с кассой АТОЛ автоматически (через её облачный кабинет или товароучётную программу): продали на кассе последний кг, и на сайте товар сразу «нет в наличии». Вручную остаётся только фото, описание и отметка «поставка сегодня».</div>
       ${tabs}${body}<input type="file" id="file" accept="image/*" hidden></div>`;
     document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { admTab = b.dataset.tab; viewAdmin(); }));
     app.querySelectorAll(".adm-row [data-f]").forEach(inp => inp.addEventListener("change", e => {
